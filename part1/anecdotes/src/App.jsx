@@ -1,5 +1,19 @@
 import { useState } from 'react'
 
+const DisplayMostVoted = ({anecdotes, votes}) => {
+  const mostVoted = Math.max(...votes)
+  if (mostVoted > 0) {
+      const mostVotedId = votes.indexOf(mostVoted)
+      return (
+        <>
+          <h2>Anecdote with most votes</h2>
+          <p>{anecdotes[mostVotedId]}</p>      
+        </>
+      )
+  }
+  return null
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -24,11 +38,12 @@ const App = () => {
 
   return (
     <div>
+      <h2>Anecdote of the day</h2>
       <p>{anecdotes[selected]}</p>
       <p>Has {votes[selected]} votes</p>
       <button onClick={handleVotes}>vote</button>
       <button onClick={() => setSelected(getRandomInt(anecdotes.length))}>next anecdote</button>
-      
+      <DisplayMostVoted anecdotes={anecdotes} votes={votes} />
     </div>
   )
 }
