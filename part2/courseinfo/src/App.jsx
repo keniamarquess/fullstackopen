@@ -10,6 +10,15 @@ const Content = ({parts}) => {
   )
 }
 
+const Total = ({parts}) => {
+  let total = 0
+  parts.forEach(part => {
+    total += part.exercises
+  })
+
+  return <p><b>Total of {total} exercises</b></p>
+}
+
 const Part = ({part}) => <p>{part.name} {part.exercises}</p>
 
 const Course = (props) => {
@@ -19,6 +28,7 @@ const Course = (props) => {
     <div>
       <Header course={name} />
       <Content parts={parts} />
+      <Total parts={parts} />
     </div>
   )
 
@@ -43,6 +53,11 @@ const App = () => {
         name: 'State of a component',
         exercises: 14,
         id: 3
+      },
+      {
+        name: 'Redux',
+        exercises: 11,
+        id: 4
       }
     ]
   }
